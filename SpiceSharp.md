@@ -23,3 +23,47 @@ Creating a circuit programmatically is relatively simple. You create a `Circuit`
 Circuit ckt = new Circuit();
 ckt.Object.Add(new Voltagesource("V1", "in", "gnd", 1.0));
 ```
+
+## Simulating a circuit
+
+### Transient simulations
+Circuit simulations are part of the namespace `SpiceSharp.Simulations`. Let's simulate a lowpass RC filter:
+For transient simulations, the same parameters apply as in most Spice simulators. A maximum timestep and a delta-timestep is required.
+```C#
+Circuit ckt = new Circuit();
+ckt.Objects.Add(
+    new Voltagesource("V1", "IN", "GND", new Pulse(0, 5, 1e-3, 1e-5, 1e-5, 1e-3, 2e-3)),
+    new Resistor("R1", "IN", "OUT", 1e3),
+    new Capacitor("C1", "OUT", "GND", 1e-6)
+    );
+Transient tran = new Transient("Tran 1", 1e-6, 20e-3);
+tran.OnExportSimulationData += (object sender, SimulationData data) =>
+    {
+        double time = data.GetTime();
+        double output = data.GetVoltage("OUT");
+    };
+ckt.Simulate(tran);
+```
+
+### DC simulations
+Let's find the transfer function of a single wave rectifier now. A diode has a model, so we need to specify it! We create a default model and assign it using `SetModel()`.
+
+```C#
+Circuit ckt = new Circuit();
+Diode d = new Diode("D1");
+d.Connect("OUT", "GND");
+d.SetModel(new DiodeModel("DiodeModel"));
+ckt.Objects.Add(
+    new Voltagesource("V1", "IN", "GND", new Pulse(-5, 5, 1e-3, 1e-5, 1e-5, 1e-3, 2e-3)),
+    new Resistor("R1", "IN", "OUT", 1e3),
+    d
+);
+DC dc = new DC("DC 1");
+dc.Sweeps.Add(new DC.Sweep("V1", -5.0, 5.0, 10e-3));
+dc.OnExportSimulationData += (object sender, SimulationData data) =>
+    {
+        double sweepvalue = dc.Sweeps[0].CurrentValue;
+        double output = data.GetVoltage("OUT");
+    };
+ckt.Simulate(dc);
+```
