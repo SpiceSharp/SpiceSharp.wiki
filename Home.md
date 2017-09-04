@@ -1,4 +1,3 @@
-# SpiceSharp Wiki
 Welcome to the SpiceSharp Wiki. I will try to add documentation to the project as I go along.
 
 This project started as an interest in the original Spice simulator, which wasn't ported yet to C# or the .NET framework. I started working through all the concepts and finally arrived at the current state of the project.
