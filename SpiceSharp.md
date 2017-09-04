@@ -58,7 +58,7 @@ Diode d = new Diode("D1");
 d.Connect("OUT", "GND");
 d.SetModel(new DiodeModel("DiodeModel"));
 ckt.Objects.Add(
-    new Voltagesource("V1", "IN", "GND", new Pulse(-5, 5, 1e-3, 1e-5, 1e-5, 1e-3, 2e-3)),
+    new Voltagesource("V1", "IN", "GND", 0.0),
     new Resistor("R1", "IN", "OUT", 1e3),
     d
 );
