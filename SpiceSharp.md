@@ -30,12 +30,15 @@ ckt.Object.Add(new Voltagesource("V1", "in", "gnd", 1.0));
 Circuit simulations are part of the namespace `SpiceSharp.Simulations`. Let's simulate a lowpass RC filter:
 For transient simulations, the same parameters apply as in most Spice simulators. A maximum timestep and a delta-timestep is required.
 ```C#
+// Build the circuit
 Circuit ckt = new Circuit();
 ckt.Objects.Add(
     new Voltagesource("V1", "IN", "GND", new Pulse(0, 5, 1e-3, 1e-5, 1e-5, 1e-3, 2e-3)),
     new Resistor("R1", "IN", "OUT", 1e3),
     new Capacitor("C1", "OUT", "GND", 1e-6)
     );
+
+// Simulation
 Transient tran = new Transient("Tran 1", 1e-6, 20e-3);
 tran.OnExportSimulationData += (object sender, SimulationData data) =>
     {
@@ -49,6 +52,7 @@ ckt.Simulate(tran);
 Let's find the transfer function of a single wave rectifier now. A diode has a model, so we need to specify it! We create a default model and assign it using `SetModel()`.
 
 ```C#
+// Build the circuit
 Circuit ckt = new Circuit();
 Diode d = new Diode("D1");
 d.Connect("OUT", "GND");
@@ -58,6 +62,8 @@ ckt.Objects.Add(
     new Resistor("R1", "IN", "OUT", 1e3),
     d
 );
+
+// Simulation
 DC dc = new DC("DC 1");
 dc.Sweeps.Add(new DC.Sweep("V1", -5.0, 5.0, 10e-3));
 dc.OnExportSimulationData += (object sender, SimulationData data) =>
