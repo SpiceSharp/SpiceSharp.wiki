@@ -15,3 +15,11 @@ The base framework of the Spice simulator is the project *SpiceSharp*. Its main 
         * Integration methods: Trapezoidal rule
 
 Expanding your model library with custom models, devices, simulations, etc. is possible. Eg. The *SpiceSharpBSIM* library is just an extension for using the BSIM1 through BSIM4 mosfet models.
+
+## Building a circuit
+Creating a circuit programmatically is relatively simple. You create a `Circuit` object and add classes that implement the `ICircuitObject` interface. The included models and components are available in the `SpiceSharp.Components` namespace.
+
+```C#
+Circuit ckt = new Circuit();
+ckt.Object.Add(new Voltagesource("V1", "in", "gnd", 1.0));
+```
