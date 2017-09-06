@@ -48,6 +48,9 @@ tran.OnExportSimulationData += (object sender, SimulationData data) =>
 ckt.Simulate(tran);
 ```
 
+_Note_:
+SpiceSharp uses a slightly modified version of the transient simulation. Accuracy should not be affected!
+
 ### DC simulations
 Let's find the transfer function of a single wave rectifier now. A diode has a model, so we need to specify it! We create a default model and assign it using `SetModel()`.
 
@@ -72,4 +75,26 @@ dc.OnExportSimulationData += (object sender, SimulationData data) =>
         double output = data.GetVoltage("OUT");
     };
 ckt.Simulate(dc);
+```
+
+### AC Simulation
+Let's go back to our RC-filter and find out the transfer function.
+
+```C#
+// Build the circuit
+Circuit ckt = new Circuit();
+ckt.Objects.Add(
+    new Voltagesource("V1", "IN", "GND", 0.0),
+    new Resistor("R1", "IN", "OUT", 1e3),
+    new Capacitor("C1", "OUT", "GND", 1e-6)
+    );
+(ckt.Objects["V1"] as IParameterized).Set("acmag", 1.0);
+
+// Simulation
+AC ac = new AC("AC 1", "dec", 100, 1.0, 1e6);
+ac.OnExportSimulationData += (object sender, SimulationData data) =>
+{
+    output.Points.AddXY(data.GetFrequency(), data.GetDb("OUT"));
+};
+ckt.Simulate(ac);
 ```
