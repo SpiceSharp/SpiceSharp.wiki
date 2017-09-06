@@ -117,10 +117,10 @@ Parameters can only be accessed like this for:
 A class that implements the `ICircuitObject` interface can be added to circuits to participate in simulations. The way in which these objects interact with the simulation is very similar to Spice 3f5. There is only one significant different, and that is the property `Priority`. Before running simulations, all circuit objects will be ordered by descending priority.
 
 ### Circuit Components and Models
-The class `CircuitComponent<T>` and `CircuitModel<T>` both implement the `ICircuitObject` interface, and also make it a little bit easier to implement the class Model-Device design. Most significant features:
+The class `CircuitComponent<T>` and `CircuitModel<T>` both implement the `ICircuitObject` interface, and also make it a little bit easier to implement the typical Model-Device design. Most significant features:
 - `CircuitModel<T>` has a priority of 1, whereas `CircuitComponent<T>` has a priority of 0. This means model code will always be executed first.
 - `CircuitComponent<T>` also can have attributes:
-    - `SpicePins()`: A list of pins for the component. This automates part of the process for mapping/connecting the component.
+    - `SpicePins()`: A list of pins for the component. This automates part of the process for mapping/connecting the component: `Connect()`, `GetNode()`, `GetNodeIndex()`
     - `ConnectedPins()`: A list of pin indices that are resistively connected in DC. This can be used to check for floating nodes (eg. floating capacitor pin).
     - `VoltageDriver()`: Pin indices that have their voltage driven by this component. This can be used to check for voltage loops.
     - `IndependentSource()`: Signifies that this component is an independent source. This can be used to check for at least one independent source in the circuit.
