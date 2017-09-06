@@ -4,7 +4,7 @@ This project started as an interest in the original Spice simulator, which wasn'
 This project is for a part ported from Spice 3f5, especially the models and simulations. For all else (eg. node management, circuit component management, etc.) I try to take advantage of the C# language.
 
 ## Projects
-### SpiceSharp
+### [SpiceSharp](https://github.com/svenboulanger/SpiceSharp/wiki/SpiceSharp)
 This project is the core project. It contains the framework for executing circuit simulations. It is possible to add custom models, components, etc.
 
 ### SpiceSharpParser
