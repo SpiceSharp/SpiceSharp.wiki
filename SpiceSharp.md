@@ -98,3 +98,17 @@ ac.OnExportSimulationData += (object sender, SimulationData data) =>
 };
 ckt.Simulate(ac);
 ```
+
+## Parameters
+Berkeley Spice stores names and descriptions for all accessible parameters. This is done in _SpiceSharp_ using the attributes `SpiceName()` and `SpiceInfo()`. If the object is derived from `Parameterized<T>`, then these parameters can be accessed using the `Ask()` and `Set()` methods as it also implements the `IParameterized` interface. For example:
+
+```C#
+// Possible because Resistor extends the abstract class Parameterized<Resistor> which in turn implements IParameterized
+Resistor res = new Resistor("R1");
+res.Set("resistance", 500);
+double resistance =  res.Ask("resistance");
+```
+
+Parameters can only be accessed like this for:
+- Properties/fields of the type `Parameter` (ie. optional parameters), `double` or `string`
+- Methods of type `double Method(Circuit ckt)`
